@@ -224,6 +224,11 @@ impl Bm3d {
     }
 }
 
+/// The CPU denoiser applied to one plane with a given noise level, without consulting the installed accelerator.
+pub fn denoise_plane(plane: &Plane, sigma: f32) -> Plane {
+    Bm3d::new(None).denoise(plane, sigma)
+}
+
 /// In-place orthonormal Walsh-Hadamard transform across the blocks of a group (length a power of two). It is its
 /// own inverse.
 fn walsh_hadamard(group: &mut [Block]) {

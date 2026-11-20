@@ -2,6 +2,7 @@
 //! backend's stages; anything the GPU cannot do (no adapter, planes too large for its buffers) runs on the CPU
 //! code in `up60p`, which is also the reference every stage here is tested against.
 
+pub mod ai;
 mod context;
 mod lanczos;
 

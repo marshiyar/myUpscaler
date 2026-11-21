@@ -136,6 +136,8 @@ export global App {
     in-out property <int> page;                     // 0 Upscale, 1 Restore, 2 Processor, 3 Output
     in-out property <bool> about-open;
     in-out property <bool> settings-open;
+    // Process on the graphics card when one can be used (kept in app.txt in the settings folder).
+    in-out property <bool> use-gpu: true;
     in-out property <bool> log-open;
 }
 

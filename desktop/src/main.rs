@@ -6,6 +6,7 @@
 #![cfg_attr(all(not(debug_assertions), target_os = "windows"), windows_subsystem = "windows")]
 
 mod dropped;
+mod graphics;
 mod playback;
 mod player;
 mod presets;
@@ -190,6 +191,8 @@ fn start(ui: &AppWindow, state: &mut State) {
     state.completed = None;
     state.cancel.store(false, Ordering::SeqCst);
     let cancel = state.cancel.clone();
+    let use_gpu = app.get_use_gpu();
+    graphics::save(use_gpu);
     app.set_running(true);
     app.set_cancelling(false);
     app.set_completed(false);
@@ -226,6 +229,7 @@ fn start(ui: &AppWindow, state: &mut State) {
             let _ = sender.lock().map(|s| s.send(Report::Log(line.to_owned())));
         };
         job::configure_threads(&options);
+        log(&graphics::apply(use_gpu).describe());
         let job = Job { options: &options, log: &log, cancel: &cancel, dry_run: false };
         let result = job.run(&input);
         let cancelled = matches!(result, Err(job::JobError::Cancelled));
@@ -403,6 +407,7 @@ fn wire(ui: &AppWindow) -> Rc<RefCell<State>> {
     app.set_engine_version(engine::version().unwrap_or_else(|| "(not installed)".into()).into());
     app.set_version(env!("CARGO_PKG_VERSION").into());
     app.set_mac(cfg!(target_os = "macos"));
+    app.set_use_gpu(graphics::load());
     let list = |items: &[&str]| ModelRc::new(VecModel::from(items.iter().map(|&i| i.into()).collect::<Vec<_>>()));
     app.set_hwaccels(list(settings::hwaccels()));
     app.set_encoders(list(settings::encoders()));

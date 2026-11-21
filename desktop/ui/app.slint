@@ -147,6 +147,16 @@ component SettingsSheet inherits Sheet {
             }
         }
         FormSection {
+            title: "Processing";
+            ChoiceRow {
+                label: "Processing";
+                choices: ["Graphics card", "Processor"];
+                menu-width: 130px;
+                index: App.use-gpu ? 0 : 1;
+                changed => { App.use-gpu = self.index == 0; }
+            }
+        }
+        FormSection {
             title: "Appearance";
             ChoiceRow {
                 label: "Appearance";

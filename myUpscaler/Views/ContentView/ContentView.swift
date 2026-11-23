@@ -15,6 +15,7 @@ struct ContentView: View {
     @State private var enlargedFrameImage: NSImage? = nil
     @State private var editorState: EditorState? = nil
     @State private var showInspector = false
+    @State private var playerShown = false
     private let launch: LaunchOptions
 
     init(runner: UpscaleRunner = UpscaleRunner(), inspectorInitiallyVisible: Bool = false,
@@ -35,7 +36,9 @@ struct ContentView: View {
                         canImport: { !runner.isRunning }, settings: settings,
                         isProcessingFullUpscale: runner.isRunning,
                         onFrameDoubleTap: { enlargedFrameImage = $0 },
-                        onEditorStateAvailable: { editorState = $0 })
+                        onEditorStateAvailable: { editorState = $0 },
+                        resultPath: runner.isRunning ? nil : runner.completedOutputPath,
+                        onPlayerShownChange: { playerShown = $0 })
                     Divider()
                     LogPanel(runner: runner)
                 }
@@ -72,8 +75,8 @@ struct ContentView: View {
         }
         .frame(minWidth: 720, minHeight: UI.windowMinHeight)
         .background(Color.appBackground)
-        .navigationTitle(runner.inputPath.isEmpty ? "myUpscaler" : URL(fileURLWithPath: runner.inputPath).lastPathComponent)
-        .navigationSubtitle(runner.inputPath.isEmpty ? "" : runner.isRunning ? "Preview frozen while processing" : "Approximate preview")
+        .navigationTitle(runner.inputPath.isEmpty ? "myUpscaler" : WindowTitle.shortened(URL(fileURLWithPath: runner.inputPath).lastPathComponent))
+        .navigationSubtitle(runner.inputPath.isEmpty ? "" : runner.isRunning ? "Preview frozen while processing" : playerShown ? "Video playback" : "Approximate preview")
         .focusedSceneValue(\.commandDispatcher, dispatcher)
         .onAppear { configureCommands(); openLaunchInput() }
         .onDisappear { dispatcher.configure([:]) }
@@ -208,5 +211,16 @@ extension ToolbarContent {
         } else {
             self
         }
+    }
+}
+
+/// Window titles show the file name; long names are shortened in the middle so the start and the extension stay visible.
+enum WindowTitle {
+    static func shortened(_ name: String, limit: Int = 40) -> String {
+        guard name.count > limit, limit > 8 else { return name }
+        let ext = (name as NSString).pathExtension
+        let tailCount = min(ext.isEmpty ? 8 : ext.count + 9, limit / 2)
+        let headCount = limit - tailCount - 1
+        return String(name.prefix(headCount)) + "…" + String(name.suffix(tailCount))
     }
 }

@@ -17,6 +17,8 @@
 		E27100000000000000000011 /* myUpscaler/State/SettingsConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = E27100000000000000000001 /* myUpscaler/State/SettingsConfiguration.swift */; };
 		E27100000000000000000012 /* myUpscaler/State/SettingsPreviewParameters.swift in Sources */ = {isa = PBXBuildFile; fileRef = E27100000000000000000002 /* myUpscaler/State/SettingsPreviewParameters.swift */; };
 		E27100000000000000000013 /* myUpscaler/State/SettingsRenderSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = E27100000000000000000003 /* myUpscaler/State/SettingsRenderSnapshot.swift */; };
+		F37100000000000000000011 /* myUpscaler/Support/VideoPlaybackPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = F37100000000000000000001 /* myUpscaler/Support/VideoPlaybackPosition.swift */; };
+		F37100000000000000000012 /* tests/video-player/VideoPlaybackPositionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F37100000000000000000002 /* tests/video-player/VideoPlaybackPositionTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +34,8 @@
 		E27100000000000000000001 /* myUpscaler/State/SettingsConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = myUpscaler/State/SettingsConfiguration.swift; sourceTree = SOURCE_ROOT; };
 		E27100000000000000000002 /* myUpscaler/State/SettingsPreviewParameters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = myUpscaler/State/SettingsPreviewParameters.swift; sourceTree = SOURCE_ROOT; };
 		E27100000000000000000003 /* myUpscaler/State/SettingsRenderSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = myUpscaler/State/SettingsRenderSnapshot.swift; sourceTree = SOURCE_ROOT; };
+		F37100000000000000000001 /* myUpscaler/Support/VideoPlaybackPosition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = myUpscaler/Support/VideoPlaybackPosition.swift; sourceTree = SOURCE_ROOT; };
+		F37100000000000000000002 /* tests/video-player/VideoPlaybackPositionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "tests/video-player/VideoPlaybackPositionTests.swift"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -74,6 +78,8 @@
 				E27100000000000000000002 /* myUpscaler/State/SettingsPreviewParameters.swift */,
 				E27100000000000000000001 /* myUpscaler/State/SettingsConfiguration.swift */,
 				E27100000000000000000003 /* myUpscaler/State/SettingsRenderSnapshot.swift */,
+				F37100000000000000000001 /* myUpscaler/Support/VideoPlaybackPosition.swift */,
+				F37100000000000000000002 /* tests/video-player/VideoPlaybackPositionTests.swift */,
 			);
 			name = "Unit Test Sources";
 			sourceTree = "<group>";
@@ -171,6 +177,16 @@
 				"",
 			);
 		};
+		C03300000000000000000001 /* Embed CoreML models */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			name = "Embed CoreML models";
+			shellPath = /bin/bash;
+			shellScript = (
+				"/bin/bash \"${PROJECT_DIR}/scripts/embed-bundled-models.sh\"",
+				"",
+			);
+		};
 		C04400000000000000000001 /* Build Rust backend */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -183,16 +199,6 @@
 			shellScript = (
 				"set -eu",
 				"/bin/bash \"${PROJECT_DIR}/scripts/build-rust-backend.sh\"",
-				"",
-			);
-		};
-		C03300000000000000000001 /* Embed CoreML models */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			name = "Embed CoreML models";
-			shellPath = /bin/bash;
-			shellScript = (
-				"/bin/bash \"${PROJECT_DIR}/scripts/embed-bundled-models.sh\"",
 				"",
 			);
 		};
@@ -217,6 +223,8 @@
 				E27100000000000000000012 /* myUpscaler/State/SettingsPreviewParameters.swift in Sources */,
 				E27100000000000000000011 /* myUpscaler/State/SettingsConfiguration.swift in Sources */,
 				E27100000000000000000013 /* myUpscaler/State/SettingsRenderSnapshot.swift in Sources */,
+				F37100000000000000000011 /* myUpscaler/Support/VideoPlaybackPosition.swift in Sources */,
+				F37100000000000000000012 /* tests/video-player/VideoPlaybackPositionTests.swift in Sources */,
 			);
 		};
 /* End PBXSourcesBuildPhase section */

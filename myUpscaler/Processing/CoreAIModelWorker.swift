@@ -69,7 +69,12 @@ actor CoreAIModelWorker {
         let strides = input.strides.map(\.intValue)
         let side = layout.inputShape[2]
         if inputIsHalf {
+            // Xcode 27.0's SDK makes contiguousElements a mutating getter; 27.2's does not.
+            #if compiler(>=6.4.2)
+            let view = nativeInput.mutableView(as: Float16.self)
+            #else
             var view = nativeInput.mutableView(as: Float16.self)
+            #endif
             guard var elements = view.contiguousElements else { throw ModelError.invalidModel }
             for c in 0..<3 { for y in 0..<side { for x in 0..<side {
                 let value = values[c * strides[1] + y * strides[2] + x * strides[3]]
@@ -77,7 +82,11 @@ actor CoreAIModelWorker {
                 elements[c * side * side + y * side + x] = Float16(value)
             } } }
         } else {
+            #if compiler(>=6.4.2)
+            let view = nativeInput.mutableView(as: Float.self)
+            #else
             var view = nativeInput.mutableView(as: Float.self)
+            #endif
             guard var elements = view.contiguousElements else { throw ModelError.invalidModel }
             for c in 0..<3 { for y in 0..<side { for x in 0..<side {
                 let value = values[c * strides[1] + y * strides[2] + x * strides[3]]

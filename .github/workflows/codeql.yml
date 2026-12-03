@@ -60,6 +60,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: ./.github/actions/setup-macos
+      - name: Metal compiler component
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! xcrun metal -v > /dev/null 2>&1; then
+            xcodebuild -downloadComponent MetalToolchain
+          fi
+          version=$(xcrun metal -v 2>&1 || true)
+          echo "${version%%$'\n'*}"
       - uses: ./.github/actions/rust-backend-macos
       - name: Restore prepared CoreML models
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

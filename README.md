@@ -2,9 +2,9 @@
 
 Upscale and restore video on Mac and Windows.
 
-## On iPhone, iPad and Mac
+## For photos on iPhone, iPad and Mac
 
-[Pixzool](https://apps.apple.com/app/id6759997803) is the App Store app built on this upscaling engine. See [pixzool.app](https://www.pixzool.app).
+[Pixzool](https://apps.apple.com/app/id6759997803) is an image upscaler from the same author, on the App Store. See [pixzool.app](https://www.pixzool.app).
 
 
 <table>

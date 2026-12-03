@@ -2,6 +2,11 @@
 
 Upscale and restore video on Mac and Windows.
 
+## On iPhone, iPad and Mac
+
+[Pixzool](https://apps.apple.com/app/id6759997803), from the same author, upscales photos and video on the App Store. See [pixzool.app](https://www.pixzool.app).
+
+
 <table>
 <tr>
 <td width="50%"><img src="docs/media/app-mac.jpg" alt="The myUpscaler Upscale page in the macOS app"></td>

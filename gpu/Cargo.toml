@@ -8,7 +8,7 @@ publish = false
 
 [dependencies]
 up60p = { path = "../backend" }
-wgpu = { version = "30", default-features = false, features = ["wgsl", "dx12", "metal", "vulkan"] }
+wgpu = { version = "31", default-features = false, features = ["wgsl", "dx12", "metal", "vulkan"] }
 pollster = "1"
 bytemuck = { version = "1", features = ["derive"] }
 
